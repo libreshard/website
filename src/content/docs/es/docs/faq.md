@@ -74,7 +74,8 @@ comprar.
 
 - **La dirección fija:** el primer QR abre `libreshard.local`, que algunas tablets no pueden abrir
   (Android 11 y anteriores, entre otras) y algunas redes bloquean. Escanea en su lugar uno de los QR
-  de debajo, por la IP de la PC.
+  de debajo, por la IP de la PC. En Windows, mira también
+  [la pregunta de la dirección fija](#en-windows-la-dirección-fija-no-abre-pero-las-de-ip-sí).
 - **La misma red:** la tablet y la PC tienen que estar en la misma red. La pestaña **Conectar**
   muestra un QR por cada red a la que está conectada la PC; solo abre el de la red que comparten.
 - **Redes de invitados:** muchas redes Wi-Fi de invitados impiden que los dispositivos se vean entre
@@ -162,7 +163,22 @@ Queremos firmar las versiones a través de [SignPath Foundation](https://signpat
 ### Windows pregunta por el firewall: ¿qué debo permitir?
 
 Permite solo las **redes privadas**: así las tablets de casa pueden conectarse, pero nadie en una red
-pública. El instalador ofrece la misma regla, que pide permisos de administrador una vez.
+pública. El instalador ofrece lo mismo, en dos reglas que piden permisos de administrador una vez:
+una deja conectarse a las tablets y la otra les deja encontrar la PC en `libreshard.local`.
+
+### En Windows, la dirección fija no abre pero las de IP sí
+
+El firewall deja conectarse a las tablets, pero no encontrar la PC por su nombre. Pasa con la regla
+que ofrecía el instalador hasta LibreShard 0.6.0: instalar la 0.6.1 o una más nueva ofrece la que
+falta. Si dijiste que no, abre PowerShell como administrador y añádela tú (con el mismo nombre, así
+desinstalar LibreShard la quita):
+
+```powershell
+New-NetFirewallRule -DisplayName "LibreShard mDNS" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 5353 -Profile Private -Program "$env:LOCALAPPDATA\Programs\libreshard\LibreShard.exe"
+```
+
+Esa es la ruta donde se instala LibreShard. Si la cuenta de administrador no es la tuya, o moviste
+LibreShard, escribe en su lugar la ruta completa de `LibreShard.exe`.
 
 ## Linux
 

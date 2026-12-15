@@ -43,7 +43,7 @@ anyone can write.
   the fixed address uses a single-use link that expires in 60 seconds, works only for that tablet
   and replaces its token.
 - **Your network only.** By default only devices on your local network or a VPN like Tailscale can
-  connect. On Windows, the installer offers a firewall rule for private networks only. Web pages
+  connect. On Windows, the installer offers firewall rules for private networks only. Web pages
   open in your browser can't control LibreShard. To give the PC a fixed address
   (`libreshard.local`), LibreShard answers name lookups (mDNS) from your network with the PC's
   address there, and nothing else.

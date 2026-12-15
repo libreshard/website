@@ -43,7 +43,7 @@ cualquiera puede escribir.
   dispositivo nuevo. Pasar una tablet a la dirección fija usa un enlace de un solo uso que caduca en
   60 segundos, solo sirve para esa tablet y reemplaza su token.
 - **Solo tu red.** Por defecto solo se pueden conectar dispositivos de tu red local o de una VPN como
-  Tailscale. En Windows, el instalador ofrece una regla del firewall solo para redes privadas. Las
+  Tailscale. En Windows, el instalador ofrece reglas del firewall solo para redes privadas. Las
   páginas web abiertas en tu navegador no pueden controlar LibreShard. Para darle a la PC una
   dirección fija (`libreshard.local`), LibreShard responde a las búsquedas de nombres (mDNS) de tu
   red con la dirección de la PC en esa red, y nada más.

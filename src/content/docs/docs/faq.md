@@ -70,7 +70,8 @@ buy.
 
 - **The fixed address:** the first QR code opens `libreshard.local`, which some tablets can't open
   (Android 11 and older, among others) and some networks block. Scan one of the QR codes below it,
-  by the PC's IP, instead.
+  by the PC's IP, instead. On Windows, also see
+  [the fixed address question](#on-windows-the-fixed-address-doesnt-open-but-the-ip-ones-do).
 - **Same network:** the tablet and the PC must be on the same network. The **Connect** tab shows a
   QR code for each network the PC is on; only the one the tablet shares will open.
 - **Guest networks:** many guest Wi-Fi networks keep devices from seeing each other. Use your main
@@ -154,7 +155,22 @@ We plan to sign the releases through [SignPath Foundation](https://signpath.org/
 ### Windows asks about the firewall: what should I allow?
 
 Allow **private networks** only, so tablets at home can connect but no one on a public network can.
-The installer offers the same rule, which asks for administrator rights once.
+The installer offers the same, as two rules that ask for administrator rights once: one lets the
+tablets connect, the other lets them find the PC at `libreshard.local`.
+
+### On Windows, the fixed address doesn't open but the IP ones do
+
+The firewall lets the tablets connect, but not find the PC by name. That happens with the rule the
+installer offered up to LibreShard 0.6.0: installing 0.6.1 or newer offers the missing one. If you
+said no, open PowerShell as administrator and add it yourself (with the same name, so uninstalling
+LibreShard removes it):
+
+```powershell
+New-NetFirewallRule -DisplayName "LibreShard mDNS" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 5353 -Profile Private -Program "$env:LOCALAPPDATA\Programs\libreshard\LibreShard.exe"
+```
+
+That's the path LibreShard installs to. If the administrator account isn't yours, or you moved
+LibreShard, write the full path to `LibreShard.exe` instead.
 
 ## Linux
 

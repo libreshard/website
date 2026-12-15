@@ -85,7 +85,13 @@ aparece en la pestaña **Conectar** y usa las herramientas de desarrollo sobre e
 
 - El shard ocupa **toda la pantalla**. Usa unidades relativas (`%`, `vw`, `vh`, grid, flex) y
   pruébalo en vertical y en horizontal, en un teléfono y en una tablet.
-- **Deja libre la esquina superior izquierda** (unos 64 px): ahí va el botón flotante del visor.
+- **Deja libre la esquina del botón flotante** (unos 64 px): el visor dibuja su botón encima. Es la
+  esquina superior izquierda salvo que el usuario movió el botón en los ajustes de la tablet, y
+  necesita más espacio si lo hizo más grande. `Shard.corner` (`'tl'`, `'tr'`, `'bl'` o `'br'`) y
+  `Shard.cornerSize` (en px) dicen cuál y cuánto; las versiones de LibreShard anteriores a la 0.6 no
+  los ponen, y entonces siempre es la de arriba a la izquierda. Con el `libreshard.css` de la
+  plantilla no tienes que hacer nada: su cabecera, su hoja de ayuda y su botón de cerrar siguen la
+  esquina solos.
 - Los botones deben medir al menos unos 48 px para el dedo. Ponles `touch-action: none`; si no, un
   segundo dedo puede empezar un zoom con pellizco que cancela los dos toques.
 - Todo tiene que estar dentro de la carpeta: los shards no pueden cargar nada de internet, ni

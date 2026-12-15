@@ -84,7 +84,12 @@ tab and use the developer tools on the shard's iframe.
 
 - The shard takes **the whole screen**. Use relative units (`%`, `vw`, `vh`, grid, flex) and check
   it in portrait and landscape, on a phone and a tablet.
-- **Keep the top-left corner free** (about 64 px): the viewer's floating button sits on top of it.
+- **Keep the floating button's corner free** (about 64 px): the viewer draws its button on top of
+  it. It's the top-left corner unless the user moved the button in the tablet's settings, and it
+  needs more room if they made it larger. `Shard.corner` (`'tl'`, `'tr'`, `'bl'` or `'br'`) and
+  `Shard.cornerSize` (in px) say which and how much; LibreShard versions before 0.6 don't set them,
+  and then it's always top-left. With the template's `libreshard.css` there's nothing to do: its
+  header, help sheet and close button follow the corner by themselves.
 - Buttons should be at least ~48 px for a finger. Give them `touch-action: none`, or a second finger
   landing can start a pinch zoom that cancels both touches.
 - Everything must live in the folder: shards can't load anything from the internet, not even fonts

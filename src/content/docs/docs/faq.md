@@ -29,6 +29,14 @@ shows the keys it can press before you install it.
 Yes. Pair each one with its own QR code or pairing code; they're listed in the **Devices** tab,
 where you can rename or unpair each one.
 
+### Can the tablet change shards when I switch apps?
+
+Yes, from LibreShard 0.6. Turn on **Switch shards with the app on the PC** in **This device** (the
+gear in the tablet's menu): when you move to another app on the PC, the tablet opens the shard made
+for it, one whose apps include it. Nothing changes when no shard is made for that app, and a shard you
+pick by hand stays until you change apps again. The **This PC** panel has the same option in
+**Settings** on the PC.
+
 ### How do I move LibreShard to another PC?
 
 Settings → **Backup** → **Export backup…** saves your settings, app rules, shard order and settings,
@@ -60,6 +68,9 @@ buy.
 
 ### The tablet can't open the QR code's address
 
+- **The fixed address:** the first QR code opens `libreshard.local`, which some tablets can't open
+  (Android 11 and older, among others) and some networks block. Scan one of the QR codes below it,
+  by the PC's IP, instead.
 - **Same network:** the tablet and the PC must be on the same network. The **Connect** tab shows a
   QR code for each network the PC is on; only the one the tablet shares will open.
 - **Guest networks:** many guest Wi-Fi networks keep devices from seeing each other. Use your main
@@ -72,9 +83,12 @@ buy.
 
 ### The tablet worked yesterday and now asks to pair again
 
-The tablet remembers its pairing for the PC's address. If the router gave the PC a new address, the
-tablet sees a new site and asks again: scan the QR code the PC shows now. To avoid it, reserve a
-fixed address for the PC in your router's settings (often called a DHCP reservation).
+The tablet remembers its pairing for the address it opened. If it came in by the PC's IP and the
+router gave the PC a new one, the tablet sees a new site and asks again: scan the QR code the PC
+shows now. To avoid it, use the fixed address, `libreshard.local`: the first QR code opens it, and a
+tablet that paired by IP can move there from the notice in its menu or from **This device** (the
+gear in the menu). If the tablet can't open it, reserve a fixed address for the PC in your router's
+settings (often called a DHCP reservation).
 
 Changing the port in **Settings** has the same effect.
 

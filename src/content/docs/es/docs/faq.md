@@ -31,6 +31,14 @@ las teclas que puede pulsar antes de instalarlo.
 Sí. Vincula cada una con su propio QR o código; aparecen en la pestaña **Dispositivos**, donde puedes
 renombrarlas o desvincularlas una a una.
 
+### ¿Puede la tablet cambiar de shard cuando cambio de app?
+
+Sí, desde LibreShard 0.6. Activa **Cambiar de shard según la app del PC** en **Este dispositivo** (el
+engranaje del menú de la tablet): al pasar a otra app en la PC, la tablet abre el shard hecho para
+ella, uno cuyas apps la incluyen. Si ningún shard está hecho para esa app, no cambia nada, y un shard
+que eliges a mano se queda hasta que vuelves a cambiar de app. El panel **Esta PC** tiene la misma
+opción en **Ajustes**, en la PC.
+
 ### ¿Cómo llevo LibreShard a otra PC?
 
 Ajustes → **Copia de seguridad** → **Exportar copia…** guarda en un archivo tus ajustes, las reglas de
@@ -64,6 +72,9 @@ comprar.
 
 ### La tablet no abre la dirección del QR
 
+- **La dirección fija:** el primer QR abre `libreshard.local`, que algunas tablets no pueden abrir
+  (Android 11 y anteriores, entre otras) y algunas redes bloquean. Escanea en su lugar uno de los QR
+  de debajo, por la IP de la PC.
 - **La misma red:** la tablet y la PC tienen que estar en la misma red. La pestaña **Conectar**
   muestra un QR por cada red a la que está conectada la PC; solo abre el de la red que comparten.
 - **Redes de invitados:** muchas redes Wi-Fi de invitados impiden que los dispositivos se vean entre
@@ -76,10 +87,12 @@ comprar.
 
 ### Ayer funcionaba y hoy la tablet pide vincularse otra vez
 
-La tablet recuerda la vinculación para la dirección de la PC. Si el router le dio a la PC otra
-dirección, la tablet ve un sitio nuevo y vuelve a pedirla: escanea el QR que muestra ahora la PC.
-Para evitarlo, reserva una dirección fija para la PC en los ajustes del router (suele llamarse
-reserva DHCP).
+La tablet recuerda la vinculación para la dirección que abrió. Si entró por la IP de la PC y el
+router le dio a la PC otra, la tablet ve un sitio nuevo y vuelve a pedirla: escanea el QR que muestra
+ahora la PC. Para evitarlo, usa la dirección fija, `libreshard.local`: el primer QR la abre, y una
+tablet que se vinculó por IP puede pasarse a ella desde el aviso de su menú o desde **Este
+dispositivo** (el engranaje del menú). Si la tablet no puede abrirla, reserva una dirección fija para
+la PC en los ajustes del router (suele llamarse reserva DHCP).
 
 Cambiar el puerto en **Ajustes** tiene el mismo efecto.
 

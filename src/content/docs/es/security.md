@@ -40,10 +40,13 @@ cualquiera puede escribir.
 - **Vinculación.** Cada tablet se vincula con un código de un solo uso que caduca en 10 minutos y
   después recibe su propio token; la PC solo guarda su hash. Los intentos fallidos están limitados,
   cada dispositivo se puede desvincular por separado y puedes exigir que la PC confirme cada
-  dispositivo nuevo.
+  dispositivo nuevo. Pasar una tablet a la dirección fija usa un enlace de un solo uso que caduca en
+  60 segundos, solo sirve para esa tablet y reemplaza su token.
 - **Solo tu red.** Por defecto solo se pueden conectar dispositivos de tu red local o de una VPN como
   Tailscale. En Windows, el instalador ofrece una regla del firewall solo para redes privadas. Las
-  páginas web abiertas en tu navegador no pueden controlar LibreShard.
+  páginas web abiertas en tu navegador no pueden controlar LibreShard. Para darle a la PC una
+  dirección fija (`libreshard.local`), LibreShard responde a las búsquedas de nombres (mDNS) de tu
+  red con la dirección de la PC en esa red, y nada más.
 - **Sin teclas atascadas.** Los mensajes tienen límites de tamaño y frecuencia, pero soltar una tecla
   nunca se descarta.
 - **Instalaciones seguras.** Antes de extraer el archivo de un shard, se comprueban trucos con las
@@ -56,7 +59,7 @@ Están documentadas a propósito:
 - **El tráfico local no va cifrado.** La tablet habla con la PC por HTTP sin cifrar. Alguien que
   pueda espiar tu red podría capturar un código de vinculación o el token de un dispositivo. Usa
   LibreShard en redes de confianza y desvincula un dispositivo si sospechas algo. HTTPS con un
-  certificado local está en la [hoja de ruta](/es/roadmap/).
+  certificado local podría llegar más adelante.
 - **"Solo en estas apps" evita errores, no ataques.** Impide que un toque accidental dispare atajos
   en el programa equivocado. Lo que te protege de un shard malicioso es la revisión de teclas al
   instalarlo.

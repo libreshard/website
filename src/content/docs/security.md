@@ -39,10 +39,14 @@ anyone can write.
   the internet, your files, other shards or the tablet's saved pairing.
 - **Pairing.** Each tablet pairs with a single-use code that expires in 10 minutes and then gets its
   own token; the PC stores only its hash. Failed attempts are rate limited, any device can be
-  unpaired on its own, and you can require confirming every new device on the PC.
+  unpaired on its own, and you can require confirming every new device on the PC. Moving a tablet to
+  the fixed address uses a single-use link that expires in 60 seconds, works only for that tablet
+  and replaces its token.
 - **Your network only.** By default only devices on your local network or a VPN like Tailscale can
   connect. On Windows, the installer offers a firewall rule for private networks only. Web pages
-  open in your browser can't control LibreShard.
+  open in your browser can't control LibreShard. To give the PC a fixed address
+  (`libreshard.local`), LibreShard answers name lookups (mDNS) from your network with the PC's
+  address there, and nothing else.
 - **No stuck keys.** Messages are limited in size and rate, but releasing a key is never dropped.
 - **Safe installs.** Shard archives are checked for path tricks, links, size and file count before
   they're extracted.
@@ -53,8 +57,7 @@ These are documented on purpose:
 
 - **Local traffic isn't encrypted.** The tablet talks to the PC over plain HTTP. Someone who can
   sniff your network could capture a pairing code or a device token. Use LibreShard on networks you
-  trust, and unpair a device if you suspect anything. HTTPS with a local certificate is on the
-  [roadmap](/roadmap/).
+  trust, and unpair a device if you suspect anything. HTTPS with a local certificate may come later.
 - **"Only in these apps" prevents mistakes, not attacks.** It stops an accidental tap from firing
   shortcuts into the wrong program. What protects you from a malicious shard is the key review when
   you install it.

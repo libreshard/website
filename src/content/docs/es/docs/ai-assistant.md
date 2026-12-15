@@ -79,10 +79,13 @@ Sigue estas reglas de docs/shards.md:
   incrustado.
 - Ocupa toda la pantalla con unidades relativas (%, vw, vh, grid, flex) y que funcione en vertical y
   en horizontal.
-- Deja libre la esquina superior izquierda (unos 64 px) para el botón flotante de LibreShard.
+- Deja libre la esquina del botón flotante de LibreShard: Shard.corner dice cuál ('tl', 'tr', 'bl'
+  o 'br'; arriba a la izquierda si no está) y Shard.cornerSize cuántos px (64 de entrada).
 - Haz botones de al menos 48 px y ponles touch-action: none.
 - Usa Shard.save() y Shard.load() en vez de localStorage.
 - Pon minAppVersion en "0.4.0".
+- Añade "tags" a manifest.json: de 1 a 3 entre games, streaming, creative, video, audio, office,
+  development, desktop, accessibility u other.
 - Los textos de los botones, en español.
 Dame cada archivo completo, listo para guardar.
 ```
@@ -132,8 +135,9 @@ Cada vez que cambias `manifest.json`, las teclas nuevas necesitan tu aprobación
   nombres de tecla de LibreShard. La ventana de la PC lista los shards que rechazó, con el motivo.
 - **Pulsa otra cosa:** revisa el atajo en la lista del propio programa, y que el programa esté al
   frente en la PC. Los símbolos siguen la distribución de teclado de la PC.
-- **Hay botones debajo del botón flotante redondo:** recuérdale al asistente que deje libre la
-  esquina superior izquierda.
+- **Hay botones debajo del botón flotante:** recuérdale al asistente que deje libre la esquina de
+  `Shard.corner` (arriba a la izquierda, salvo que hayas movido el botón en los ajustes de la
+  tablet).
 - **Se ve mal en vertical o en horizontal:** dile cuál, y que debe usar unidades relativas.
 
 Para ver errores, abre `http://localhost:7878/` en el navegador de la PC, escribe el código de la

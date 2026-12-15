@@ -20,6 +20,7 @@ Everything a shard can declare and call. New to shards? Start with
 | `icon` | no | An emoji or a letter. Without it, the name's initial is used. |
 | `description` | no | One line for the menu card. |
 | `apps` | no | Programs the shard is meant for (see [below](#limiting-a-shard-to-certain-apps)). |
+| `tags` | no | Up to 3 categories for the tablet's menu, which can filter by them: `games`, `streaming`, `creative`, `video`, `audio`, `office`, `development`, `desktop`, `accessibility` or `other`. Others are ignored (needs LibreShard 0.6; older versions ignore the field). Use the same ones as your gallery entry. |
 | `settings` | no | Settings the user changes on the PC (see [below](#settings-the-user-changes-on-the-pc)). |
 | `minAppVersion` | no | The oldest LibreShard the shard works with, such as `"0.1.0"`. Older versions skip it with an explanation. Set it if you publish your shard. |
 
@@ -64,6 +65,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   // The PC's system and the language
   if (Shard.platform === 'linux') { /* 'windows', 'linux', 'mac' */ }
   console.log(Shard.lang);
+
+  // The corner the floating button covers on this tablet, and how much room to leave there
+  console.log(Shard.corner, Shard.cornerSize); // 'tl', 'tr', 'bl' or 'br'; 64 (76 if it's large)
 });
 ```
 

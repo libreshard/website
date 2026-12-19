@@ -1,7 +1,7 @@
 ---
 // The roadmap as a vertical timeline in plain HTML and CSS: readable on a phone, searchable, and
 // with no Mermaid in the browser. The data mirrors the Mermaid timeline in the app's README.md and
-// README.es.md (as of 0.3.0): update all three together.
+// README.es.md: update all three together.
 interface Props {
 	lang: 'en' | 'es';
 }
@@ -35,15 +35,24 @@ const roadmap: Record<'en' | 'es', Section[]> = {
 		{
 			kind: 'next',
 			label: 'Next',
-			versions: [{ v: '1.0', title: 'First stable version', detail: 'Signed builds and automatic updates' }],
+			versions: [
+				{ v: '0.7.0', title: 'More capable shards', detail: 'Actions, macros, Open and sounds' },
+				{ v: '0.7.1', title: 'Live data and sliders', detail: 'Volume, CPU and RAM, and mouse control' },
+			],
+		},
+		{
+			kind: 'planned',
+			label: 'Later',
+			versions: [
+				{ v: '0.8', title: 'Connectors', detail: 'OBS and other apps, with live state' },
+				{ v: '0.9', title: 'Several PCs', detail: 'One tablet for a gaming and a streaming PC' },
+				{ v: '1.0', title: 'First stable version', detail: 'Signed builds and automatic updates' },
+			],
 		},
 		{
 			kind: 'tentative',
 			label: 'Tentative',
-			versions: [
-				{ v: '1.1', title: 'More capable shards', detail: 'Actions, macros, live data and mouse' },
-				{ v: '1.2', title: 'Connectors', detail: 'OBS and other apps, with live state' },
-			],
+			versions: [{ v: '1.1', title: 'Imports', detail: 'Touch Portal and Macro Deck profiles' }],
 		},
 	],
 	es: [
@@ -62,15 +71,24 @@ const roadmap: Record<'en' | 'es', Section[]> = {
 		{
 			kind: 'next',
 			label: 'Siguiente',
-			versions: [{ v: '1.0', title: 'Primera versión estable', detail: 'Firma y actualizaciones automáticas' }],
+			versions: [
+				{ v: '0.7.0', title: 'Shards más potentes', detail: 'Acciones, macros, Abrir y sonidos' },
+				{ v: '0.7.1', title: 'Datos en vivo y deslizadores', detail: 'Volumen, CPU y RAM, y control del ratón' },
+			],
+		},
+		{
+			kind: 'planned',
+			label: 'Después',
+			versions: [
+				{ v: '0.8', title: 'Conectores', detail: 'OBS y otras apps, con estado en vivo' },
+				{ v: '0.9', title: 'Varias PCs', detail: 'Una tablet para la PC de juego y la de emisión' },
+				{ v: '1.0', title: 'Primera versión estable', detail: 'Firma y actualizaciones automáticas' },
+			],
 		},
 		{
 			kind: 'tentative',
 			label: 'Tentativa',
-			versions: [
-				{ v: '1.1', title: 'Shards más potentes', detail: 'Acciones, macros, datos en vivo y ratón' },
-				{ v: '1.2', title: 'Conectores', detail: 'OBS y otras apps, con estado en vivo' },
-			],
+			versions: [{ v: '1.1', title: 'Importar', detail: 'Perfiles de Touch Portal y Macro Deck' }],
 		},
 	],
 };
@@ -122,6 +140,7 @@ const { lang } = Astro.props;
 		--tone: var(--ls-gold);
 		--tone-text: var(--ls-navy);
 	}
+	.is-planned,
 	.is-tentative {
 		--tone: var(--sl-color-gray-4);
 		--tone-text: var(--sl-color-black);
@@ -180,7 +199,7 @@ const { lang } = Astro.props;
 	}
 	.ls-road-v {
 		flex: none;
-		min-width: 3rem;
+		min-width: 3.6rem;
 		padding: 0.15rem 0.5rem;
 		border-radius: 0.5rem;
 		background: var(--tone);
@@ -195,6 +214,11 @@ const { lang } = Astro.props;
 		border: 1px solid var(--sl-color-accent);
 	}
 	/* Outlined too: text on a gray fill doesn't reach AA contrast in the light theme */
+	.is-planned .ls-road-v {
+		background: transparent;
+		color: var(--sl-color-gray-2);
+		border: 1px solid var(--sl-color-gray-3);
+	}
 	.is-tentative .ls-road-v {
 		background: transparent;
 		color: var(--sl-color-gray-2);

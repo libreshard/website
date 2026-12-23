@@ -1,6 +1,6 @@
 ---
 title: Gallery
-description: Shards reviewed for LibreShard, ready to install with one click. Each one shows the keys it can press before you install it.
+description: Shards and connectors reviewed for LibreShard, ready to install with one click. Each one shows the keys it can press, or where it connects, before you install it.
 tableOfContents: false
 ---
 
@@ -20,3 +20,19 @@ Made a shard? List it here: add an entry with your file's address and its sha256
 request. Every shard is reviewed before it's listed (see the
 [review policy](https://github.com/libreshard/shards/blob/main/POLICY.md)), usually within a week.
 Paid shards can be listed too: the gallery links to your shop.
+
+## Connectors
+
+Connectors link LibreShard to a program or a service: a game's telemetry, a chat app. They run code
+on your PC, so **their code is read** before they're listed, and again at every new version.
+**Install in LibreShard** opens the app, which checks the file and shows you where the connector
+connects, the files it reads and what it can do before installing. You can also browse them in the
+app: **Connectors → Explore the gallery**. Both need LibreShard 0.8.2 or newer.
+
+<Gallery lang="en" kind="connectors" />
+
+### Publish your connector
+
+Add an entry to [libreshard/shards](https://github.com/libreshard/shards#publish-your-connector)
+with a pull request from your own GitHub account, with your connector's code in a public
+repository. Connectors in the gallery are always free.

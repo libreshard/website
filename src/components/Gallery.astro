@@ -1,14 +1,16 @@
 ---
-// The gallery's shards, read from libreshard/shards when the site is built (src/lib/gallery.ts).
-// "Install in LibreShard" opens the app with a libreshard://install?gallery=<id> link: the app takes
-// the file and its sha256 from the index, asks first and shows the keys before installing.
+// The gallery's shards or connectors, read from libreshard/shards when the site is built
+// (src/lib/gallery.ts). "Install in LibreShard" opens the app with a libreshard://install?gallery=<id>
+// link (?connector=<id> for a connector): the app takes the file and its sha256 from the index, asks
+// first and shows the keys, or the connector's destinations, before installing.
 import { Icon } from '@astrojs/starlight/components';
 import { gallery, TAGS, REPO_URL } from '../lib/gallery';
 
 interface Props {
 	lang: 'en' | 'es';
+	kind?: 'shards' | 'connectors';
 }
-const { lang } = Astro.props;
+const { lang, kind = 'shards' } = Astro.props;
 
 const text = {
 	en: {
@@ -16,6 +18,11 @@ const text = {
 		by: 'by', keys: 'keys', anyApp: 'In any app', only: 'Only in', license: 'License', free: 'Free', paid: 'Paid',
 		install: 'Install in LibreShard', download: 'Download the file', buy: 'Buy', page: 'Page',
 		showKeys: 'The keys it can press', screenshot: 'Screenshot of',
+		searchConnectors: 'Search the connectors', noneConnectors: 'No connector matches.',
+		emptyConnectors: 'No connectors yet: be the first to publish one.', codeReviewed: 'Code reviewed',
+		connectsTo: 'Connects to', addresses: 'addresses', connectsNowhere: 'Connects to nothing on the network', showConnect: 'Where it connects',
+		readsFile: 'Reads a file or folder you pick on your PC', readsFiles: (n: number) => `Reads ${n} files or folders you pick on your PC`,
+		code: 'Code',
 		tags: { games: 'Games', streaming: 'Streaming', creative: 'Creative', video: 'Video', audio: 'Audio', office: 'Office', development: 'Development', desktop: 'Desktop', accessibility: 'Accessibility', other: 'Other' },
 	},
 	es: {
@@ -23,28 +30,75 @@ const text = {
 		by: 'de', keys: 'teclas', anyApp: 'En cualquier app', only: 'Solo en', license: 'Licencia', free: 'Gratis', paid: 'De pago',
 		install: 'Instalar en LibreShard', download: 'Descargar el archivo', buy: 'Comprar', page: 'Página',
 		showKeys: 'Las teclas que puede pulsar', screenshot: 'Captura de',
+		searchConnectors: 'Buscar conectores', noneConnectors: 'Ningún conector coincide.',
+		emptyConnectors: 'Aún no hay conectores: publica el primero.', codeReviewed: 'Código revisado',
+		connectsTo: 'Se conecta a', addresses: 'direcciones', connectsNowhere: 'No se conecta a nada en la red', showConnect: 'A dónde se conecta',
+		readsFile: 'Lee un archivo o carpeta que eliges en tu PC', readsFiles: (n: number) => `Lee ${n} archivos o carpetas que eliges en tu PC`,
+		code: 'Código',
 		tags: { games: 'Juegos', streaming: 'Streaming', creative: 'Creatividad', video: 'Video', audio: 'Audio', office: 'Oficina', development: 'Desarrollo', desktop: 'Escritorio', accessibility: 'Accesibilidad', other: 'Otros' },
 	},
 }[lang];
 
-const { entries } = await gallery();
-const search = (e: (typeof entries)[number]) =>
-	[e.name, e.author, e.description, ...e.apps, ...e.tags.map((x) => text.tags[x as keyof typeof text.tags])].join(' ').toLowerCase();
+const { entries, connectors } = await gallery();
+const tagNames = (tags: string[]) => tags.map((x) => text.tags[x as keyof typeof text.tags]);
+const search = (e: (typeof entries)[number]) => [e.name, e.author, e.description, ...e.apps, ...tagNames(e.tags)].join(' ').toLowerCase();
+const searchConnector = (e: (typeof connectors)[number]) =>
+	[e.name, e.author, e.github, e.description, ...e.connect, ...tagNames(e.tags)].join(' ').toLowerCase();
+const isConnectors = kind === 'connectors';
+const count = isConnectors ? connectors.length : entries.length;
 ---
 
 <div class="ls-gallery">
-	{entries.length ? (
+	{count ? (
 		<div class="ls-gal-tools">
-			<input type="search" class="ls-gal-search" placeholder={text.search} aria-label={text.search} />
+			<input type="search" class="ls-gal-search" placeholder={isConnectors ? text.searchConnectors : text.search} aria-label={isConnectors ? text.searchConnectors : text.search} />
 			<select class="ls-gal-tag" aria-label={text.all}>
 				<option value="">{text.all}</option>
 				{TAGS.map((x) => <option value={x}>{text.tags[x]}</option>)}
 			</select>
 		</div>
-	) : <p>{text.empty} <a href={`${REPO_URL}#publish-your-shard`}>{REPO_URL.replace('https://', '')}</a></p>}
+	) : isConnectors
+		? <p>{text.emptyConnectors} <a href={`${REPO_URL}#publish-your-connector`}>{REPO_URL.replace('https://', '')}</a></p>
+		: <p>{text.empty} <a href={`${REPO_URL}#publish-your-shard`}>{REPO_URL.replace('https://', '')}</a></p>}
 
 	<div class="ls-gal-list">
-		{entries.map((e) => (
+		{isConnectors && connectors.map((e) => (
+			<article class="ls-gal-card" data-search={searchConnector(e)} data-tags={e.tags.join(' ')} id={`connector-${e.id}`}>
+				{e.screenshot && <img class="ls-gal-shot" src={e.screenshot} alt={`${text.screenshot} ${e.name}`} loading="lazy" />}
+				<div class="ls-gal-body">
+					<header>
+						<span class="ls-gal-icon" aria-hidden="true">{e.icon || e.name[0]}</span>
+						<div>
+							<h3>{e.name}</h3>
+							<p class="ls-gal-meta">{text.by} {e.author} · v{e.version}</p>
+						</div>
+						<span class="ls-gal-badge">{text.codeReviewed}</span>
+					</header>
+					<p>{e.description}</p>
+					<p class="ls-gal-meta">
+						{e.connect.length ? `${text.connectsTo} ${e.connect.length === 1 ? e.connect[0] : `${e.connect.length} ${text.addresses}`}` : text.connectsNowhere}
+						{e.files > 0 && <> · {e.files === 1 ? text.readsFile : text.readsFiles(e.files)}</>}
+						{' '}· {text.license}: {e.license}
+						{e.minAppVersion && <> · LibreShard {e.minAppVersion}+</>}
+					</p>
+					<p class="ls-gal-tags">{tagNames(e.tags).map((x) => <span>{x}</span>)}</p>
+					{e.connect.length > 1 && (
+						<details>
+							<summary>{text.showConnect}</summary>
+							<p class="ls-gal-keys">{e.connect.map((c) => <code>{c}</code>)}</p>
+						</details>
+					)}
+					<div class="ls-gal-actions">
+						<a class="ls-gal-btn primary" href={`libreshard://install?connector=${e.id}`}><Icon name="download" size="1rem" />{text.install}</a>
+						<a class="ls-gal-btn" href={e.download.url} rel="noopener">{text.download}</a>
+						<a class="ls-gal-btn" href={e.source} rel="noopener">{text.code}</a>
+						<a class="ls-gal-btn" href={`https://github.com/${e.github}`} rel="noopener">@{e.github}</a>
+						{e.url && <a class="ls-gal-btn" href={e.url} rel="noopener">{text.page}</a>}
+					</div>
+				</div>
+			</article>
+		))}
+		{!isConnectors && entries.map((e) => (
 			<article class="ls-gal-card" data-search={search(e)} data-tags={e.tags.join(' ')} id={e.id}>
 				{e.screenshot && <img class="ls-gal-shot" src={e.screenshot} alt={`${text.screenshot} ${e.name}`} loading="lazy" />}
 				<div class="ls-gal-body">
@@ -81,7 +135,7 @@ const search = (e: (typeof entries)[number]) =>
 			</article>
 		))}
 	</div>
-	{entries.length > 0 && <p class="ls-gal-none" hidden>{text.none}</p>}
+	{count > 0 && <p class="ls-gal-none" hidden>{isConnectors ? text.noneConnectors : text.none}</p>}
 </div>
 
 <script>

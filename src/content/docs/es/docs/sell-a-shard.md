@@ -32,7 +32,7 @@ listarlo en la galería.
   permitir solo el uso personal o no comercial.
 - **Los juegos y programas tienen sus propias reglas.** Lee la política de contenido de fans o de
   marcas del juego o programa para el que es tu shard antes de vender algo con su nombre o su
-  aspecto. Dibujar tus propios iconos, como hace el [SC MFD](https://github.com/libreshard/libreshard-sc-mfd),
+  aspecto. Dibujar tus propios iconos, como hace el [SC MFD](https://github.com/libreshard/gallery-shards/tree/main/sc-mfd),
   evita la mayoría de los problemas.
 - **Ponle un nombre claro.** "MFD para LibreShard" está bien; nada que sugiera que es oficial o que
   lo hizo LibreShard (mira la [política de marca](https://github.com/libreshard/libreshard/blob/main/TRADEMARKS.md)).
